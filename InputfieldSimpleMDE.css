@@ -120,3 +120,181 @@ body.simplemde-fullscreen .InputfieldImageEdit__inner {
 	line-height: 1.3;
 	margin-bottom: 0;
 }
+
+/**
+ * Colors — follow the admin theme, light and dark.
+ *
+ * EasyMDE hardcodes a light palette: white editor, preview and fullscreen
+ * backgrounds, black text and cursor, #ced4da borders, a white toolbar in
+ * fullscreen. Under a dark admin theme that left a white box in a black page,
+ * or white text on white wherever the theme's text color reached in.
+ *
+ * Every color below reads AdminThemeUikit's --pw-* variables, which Konkat
+ * (the default skin since 3.0.255) defines with light-dark(), so one set of
+ * rules covers both modes and any custom skin. The editor itself is styled as
+ * the theme styles a textarea: inputs background, text color, border color and
+ * input radius.
+ *
+ * Each var() falls back to the exact value EasyMDE ships, so an admin theme
+ * without the variables (Reno, Default, Uikit before Konkat) looks exactly as
+ * it did before.
+ *
+ * Selectors carry .EasyMDEContainer to outrank EasyMDE's own rules (see the
+ * note at the top of this file), except the .cm-s-easymde token rules, which
+ * match EasyMDE's specificity and win by loading after it.
+ */
+
+/* Editing area, including fullscreen */
+.EasyMDEContainer .CodeMirror,
+.EasyMDEContainer .CodeMirror-fullscreen {
+	color: var(--pw-text-color, #000);
+	background: var(--pw-inputs-background, #fff);
+	border-color: var(--pw-border-color, #ced4da);
+}
+
+.EasyMDEContainer .CodeMirror {
+	border-bottom-left-radius: var(--pw-input-radius, 4px);
+	border-bottom-right-radius: var(--pw-input-radius, 4px);
+}
+
+.EasyMDEContainer .CodeMirror-cursor {
+	border-left-color: var(--pw-text-color, #000);
+}
+
+/* Line numbers, if a field turns them on through its EasyMDE options */
+.EasyMDEContainer .CodeMirror-gutters {
+	background-color: var(--pw-inputs-background, #f7f7f7);
+	border-right-color: var(--pw-border-color, #ddd);
+}
+
+.EasyMDEContainer .CodeMirror-linenumber {
+	color: var(--pw-muted-color, #999);
+}
+
+.EasyMDEContainer .CodeMirror-gutter-filler,
+.EasyMDEContainer .CodeMirror-scrollbar-filler {
+	background-color: var(--pw-inputs-background, #fff);
+}
+
+/**
+ * Selection: a tint of the text color, so it shows on either background.
+ * 15% black over white is #d9d9d9, the gray EasyMDE uses. color-mix() is
+ * gated because a browser without it would drop the declaration at computed
+ * time and leave the selection invisible, rather than keep EasyMDE's gray.
+ */
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+	.EasyMDEContainer .CodeMirror-selected,
+	.EasyMDEContainer .CodeMirror-focused .CodeMirror-selected,
+	.EasyMDEContainer .CodeMirror-line::selection,
+	.EasyMDEContainer .CodeMirror-line > span::selection,
+	.EasyMDEContainer .CodeMirror-line > span > span::selection {
+		background: color-mix(in srgb, var(--pw-text-color, #000) 15%, transparent);
+	}
+}
+
+/* Toolbar */
+.EasyMDEContainer .editor-toolbar {
+	border-color: var(--pw-border-color, #ced4da);
+	border-top-left-radius: var(--pw-input-radius, 4px);
+	border-top-right-radius: var(--pw-input-radius, 4px);
+}
+
+.EasyMDEContainer .editor-toolbar button {
+	color: var(--pw-text-color, buttontext);
+}
+
+.EasyMDEContainer .editor-toolbar button.active,
+.EasyMDEContainer .editor-toolbar button:hover {
+	background: var(--pw-main-background, #fcfcfc);
+	border-color: var(--pw-muted-color, #95a5a6);
+}
+
+.EasyMDEContainer .editor-toolbar i.separator {
+	border-left-color: var(--pw-border-color, #d9d9d9);
+	border-right-color: var(--pw-blocks-background, #fff);
+}
+
+.EasyMDEContainer .editor-toolbar.fullscreen {
+	background: var(--pw-blocks-background, #fff);
+}
+
+.EasyMDEContainer .editor-toolbar.fullscreen::before {
+	background: linear-gradient(to right, var(--pw-blocks-background, #fff) 0, transparent 100%);
+}
+
+.EasyMDEContainer .editor-toolbar.fullscreen::after {
+	background: linear-gradient(to right, transparent 0, var(--pw-blocks-background, #fff) 100%);
+}
+
+.EasyMDEContainer .editor-toolbar .easymde-dropdown,
+.EasyMDEContainer .editor-toolbar .easymde-dropdown:hover {
+	background: linear-gradient(to bottom right,
+		var(--pw-blocks-background, #fff) 0, var(--pw-blocks-background, #fff) 84%,
+		var(--pw-text-color, #333) 50%, var(--pw-text-color, #333) 100%);
+	border-color: var(--pw-blocks-background, #fff);
+}
+
+.EasyMDEContainer .easymde-dropdown-content {
+	background-color: var(--pw-blocks-background, #f9f9f9);
+	border: 1px solid var(--pw-border-color, transparent);
+}
+
+.EasyMDEContainer .editor-statusbar {
+	color: var(--pw-muted-color, #959694);
+}
+
+/* Preview and side-by-side */
+.EasyMDEContainer .editor-preview,
+.EasyMDEContainer .editor-preview-side {
+	color: var(--pw-text-color, currentColor);
+	background: var(--pw-blocks-background, #fafafa);
+}
+
+.EasyMDEContainer .editor-preview-side {
+	border-color: var(--pw-border-color, #ddd);
+}
+
+.EasyMDEContainer .editor-preview pre,
+.EasyMDEContainer .editor-preview-side pre {
+	background: var(--pw-code-background, #eee);
+}
+
+.EasyMDEContainer .editor-preview table td,
+.EasyMDEContainer .editor-preview table th,
+.EasyMDEContainer .editor-preview-side table td,
+.EasyMDEContainer .editor-preview-side table th {
+	border-color: var(--pw-border-color, #ddd);
+}
+
+/**
+ * Syntax colors. The theme has no syntax palette, so these borrow its code,
+ * muted and main colors. EasyMDE's #183691 strings were the worst case: dark
+ * navy, close to invisible on a dark background.
+ */
+.cm-s-easymde .cm-comment {
+	color: var(--pw-code-color, currentColor);
+	background: var(--pw-code-background, rgba(0, 0, 0, .05));
+}
+
+/* Before .cm-url: a link's URL carries both classes, and as in EasyMDE the
+   later rule decides it, so URLs stay muted rather than taking this color. */
+.cm-s-easymde .cm-string {
+	color: var(--pw-main-color, #183691);
+}
+
+.cm-s-easymde .cm-link,
+.cm-s-easymde .cm-quote {
+	color: var(--pw-muted-color, #7f8c8d);
+}
+
+.cm-s-easymde .cm-url {
+	color: var(--pw-muted-color, #aab2b3);
+}
+
+.cm-s-easymde .cm-tag {
+	color: var(--pw-code-color, #63a35c);
+}
+
+.cm-s-easymde .cm-attribute {
+	color: var(--pw-muted-color, #795da3);
+}

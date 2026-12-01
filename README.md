@@ -88,6 +88,19 @@ the options below:
 
 `maxHeight` fixes the height and makes the editor scroll rather than grow.
 
+## Light and dark admin themes
+
+The editor, toolbar, preview and side-by-side pane take their colors from the
+admin theme's `--pw-*` CSS variables, the ones AdminThemeUikit's Konkat skin
+(ProcessWire 3.0.255 and later) defines for both light and dark mode. The
+editing area is styled the way the theme styles a textarea, so it follows
+light/dark switching and any custom skin with no setting to change. Admin
+themes without those variables get EasyMDE's original light colors, unchanged.
+
+To restyle a part of the editor in your own admin CSS, scope the selector with
+`.EasyMDEContainer` (see [Upgrading from 1.x](#upgrading-from-1x)) and use the
+same variables rather than fixed colors, so it keeps working in both modes.
+
 ## Configuration
 
 By default the field needs no configuration and none is required to keep working
@@ -348,6 +361,20 @@ Two things to be aware of if you have customized it:
   `easymde/easymde.min.css`. Anything hard-coding those paths needs updating.
 
 ## Changelog
+
+### 2.3.0 (2026-12-01)
+
+- Dark mode. The editor, toolbar, fullscreen view, preview and side-by-side
+  pane now follow the admin theme's colors instead of EasyMDE's hardcoded
+  light palette, which left a white box (and in places white-on-white text)
+  under AdminThemeUikit's dark theme. See
+  [Light and dark admin themes](#light-and-dark-admin-themes).
+- The editing area matches the theme's textareas: background, text, border
+  and corner radius.
+- Selection, cursor, line numbers, the heading dropdown and Markdown syntax
+  colors (inline code, links, quotes, HTML tags and strings) are readable on
+  both backgrounds.
+- No change under admin themes that do not define the `--pw-*` variables.
 
 ### 2.2.1
 
