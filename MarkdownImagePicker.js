@@ -137,18 +137,28 @@
 		if(img.className.indexOf('flip_horizontal') > -1) url += '&flip=h';
 		else if(img.className.indexOf('flip_vertical') > -1) url += '&flip=v';
 
-		jQuery.get(url, function(data) {
-			var variation = jQuery('<div></div>').html(data).find('#selected_image').attr('src');
-			if(variation) {
-				cm.replaceSelection(toMarkdown(variation, doc));
-				cm.focus();
-			}
-			$iframe.dialog('close');
-		}).fail(function() {
+		// Newer cores check a CSRF token on resize and refuse a request without one.
+		// POST the picker page's own token, as core's CKEditor and TinyMCE image
+		// plugins do; older cores ignore it.
+		var postData = {};
+		var token = doc.querySelector('input._post_token');
+		if(token) postData[token.name] = token.value;
+
+		function failed() {
 			$iframe.dialog('enable');
 			$iframe.setTitle(LABELS.selectImage);
 			if(window.console) console.error('MarkdownImagePicker: resize request failed', url);
-		});
+		}
+
+		jQuery.post(url, postData, function(data) {
+			var variation = jQuery('<div></div>').html(data).find('#selected_image').attr('src');
+			// No variation means core answered with an error page (a refused token,
+			// a missing file): keep the picker open rather than close on nothing.
+			if(!variation) return failed();
+			cm.replaceSelection(toMarkdown(variation, doc));
+			cm.focus();
+			$iframe.dialog('close');
+		}).fail(failed);
 	}
 
 	/**

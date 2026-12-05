@@ -28,7 +28,7 @@ class MarkdownImagePicker extends WireData implements Module {
 	public static function getModuleInfo() {
 		return array(
 			'title'     => 'Markdown Image Picker',
-			'version'   => 100,
+			'version'   => 101,
 			'summary'   => "ProcessWire's image picker for Markdown fields, in place of the editor's URL prompt.",
 			'icon'      => 'picture-o',
 			'author'    => 'Marc W. | @Macrura (community), @outflux3 (Github), https://nibiri.com',

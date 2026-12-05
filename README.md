@@ -362,6 +362,16 @@ Two things to be aware of if you have customized it:
 
 ## Changelog
 
+### 2.3.1 (2026-12-05)
+
+- Markdown Image Picker (1.0.1): inserting an image works again on recent
+  ProcessWire versions. Core now checks a CSRF token when the picker makes the
+  image variation; the picker sent none, so core refused the request and the
+  dialog closed without inserting anything. A refused token also resets the
+  session's token, so saving the page afterwards could fail as "forged". The
+  picker now posts the token, as core's CKEditor and TinyMCE image plugins do,
+  and stays open if core answers with an error instead of a variation.
+
 ### 2.3.0 (2026-12-01)
 
 - Dark mode. The editor, toolbar, fullscreen view, preview and side-by-side
